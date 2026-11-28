@@ -31,17 +31,29 @@ class BaoziStoreApiTest {
                 .andExpect(status().isCreated());
 
         mvc.perform(post("/pedidos").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"cliente\":{\"id\":1},\"produto\":{\"id\":1},\"quantidade\":12}"))
+                        .content("{\"clienteId\":1,\"produtoId\":1,\"quantidade\":12}"))
                 .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.clienteId").value(1))
+                .andExpect(jsonPath("$.produtoId").value(1))
                 .andExpect(jsonPath("$.cliente.nome").value("Kevin5249515"))
                 .andExpect(jsonPath("$.produto.nome").value("Baozi de Porco"));
 
         // pedido com cliente inexistente e rejeitado
         mvc.perform(post("/pedidos").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"cliente\":{\"id\":99},\"produto\":{\"id\":1},\"quantidade\":1}"))
+                        .content("{\"clienteId\":99,\"produtoId\":1,\"quantidade\":1}"))
                 .andExpect(status().isBadRequest());
 
-        mvc.perform(get("/pedidos")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(1));
+        // campos obrigatorios faltando devolvem 400, nao 500
+        mvc.perform(post("/clientes").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"clienteDesde\":\"2026-11-28\"}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(post("/produtos").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Baozi\",\"estoque\":true}"))
+                .andExpect(status().isBadRequest());
+
+        mvc.perform(get("/pedidos")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].cliente.nome").value("Kevin5249515"));
         mvc.perform(get("/clientes/1")).andExpect(status().isOk()).andExpect(jsonPath("$.nome").value("Kevin5249515"));
         mvc.perform(get("/clientes/99")).andExpect(status().isNotFound());
 

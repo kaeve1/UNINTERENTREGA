@@ -30,7 +30,7 @@ src/main/java/com/baozistore
 |---|---|
 | Cliente | id (Long), nome (String), clienteDesde (LocalDate) |
 | Produto | id (Long), nome (String), preco (BigDecimal), estoque (Boolean) |
-| Pedido | id (Long), cliente (FK cliente_id), produto (FK produto_id), quantidade (Integer) |
+| Pedido | id (Long), clienteId (Long, FK cliente_id), produtoId (Long, FK produto_id), quantidade (Integer) |
 
 ## Endpoints
 
@@ -54,7 +54,7 @@ Exemplos de corpo:
 ```json
 POST /clientes  {"nome": "Kevin5249515", "clienteDesde": "2026-11-28"}
 POST /produtos  {"nome": "Baozi de Porco", "preco": 8.50, "estoque": true}
-POST /pedidos   {"cliente": {"id": 1}, "produto": {"id": 1}, "quantidade": 12}
+POST /pedidos   {"clienteId": 1, "produtoId": 1, "quantidade": 12}
 ```
 
 ## Como executar
@@ -65,6 +65,9 @@ mvn spring-boot:run
 
 A API sobe em `http://localhost:8080`. Console do banco: `http://localhost:8080/h2-console`
 (JDBC URL `jdbc:h2:file:./data/baozistore`, usuário `sa`, senha vazia).
+
+A resposta do pedido traz `clienteId` e `produtoId` e também os dados completos do cliente e do produto.
+Campos obrigatórios faltando devolvem `400 Bad Request` com a mensagem do motivo.
 
 Teste automatizado do CRUD: `mvn test`.
 

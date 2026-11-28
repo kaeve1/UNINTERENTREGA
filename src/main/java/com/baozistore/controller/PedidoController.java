@@ -30,16 +30,15 @@ public class PedidoController {
     }
 
     // POST /pedidos : criar
-    // Corpo: {"cliente": {"id": 1}, "produto": {"id": 1}, "quantidade": 12}
+    // Corpo: {"clienteId": 1, "produtoId": 1, "quantidade": 12}
     @PostMapping
     public ResponseEntity<?> criar(@RequestBody Pedido pedido) {
-        if (pedido.getCliente() == null || pedido.getCliente().getId() == null
-                || pedido.getProduto() == null || pedido.getProduto().getId() == null
+        if (pedido.getClienteId() == null || pedido.getProdutoId() == null
                 || pedido.getQuantidade() == null || pedido.getQuantidade() <= 0) {
-            return ResponseEntity.badRequest().body("Informe cliente, produto e quantidade maior que zero");
+            return ResponseEntity.badRequest().body("Informe clienteId, produtoId e quantidade maior que zero");
         }
-        Optional<Cliente> cliente = clienteRepository.findById(pedido.getCliente().getId());
-        Optional<Produto> produto = produtoRepository.findById(pedido.getProduto().getId());
+        Optional<Cliente> cliente = clienteRepository.findById(pedido.getClienteId());
+        Optional<Produto> produto = produtoRepository.findById(pedido.getProdutoId());
         if (cliente.isEmpty() || produto.isEmpty()) {
             return ResponseEntity.badRequest().body("Cliente ou produto nao encontrado");
         }

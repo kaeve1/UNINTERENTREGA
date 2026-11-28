@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Baozi Store API",
+    "name": "Baozi Store Kevin5249515",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -91,7 +91,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"produto\": {\n    \"id\": 1\n  },\n  \"quantidade\": 12\n}",
+          "raw": "{\n  \"clienteId\": 1,\n  \"produtoId\": 1,\n  \"quantidade\": 12\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -234,7 +234,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"cliente\": {\n    \"id\": 1\n  },\n  \"produto\": {\n    \"id\": 1\n  },\n  \"quantidade\": 3\n}",
+          "raw": "{\n  \"clienteId\": 1,\n  \"produtoId\": 1,\n  \"quantidade\": 3\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -326,57 +326,6 @@
           "port": "8080",
           "path": [
             "clientes",
-            "2"
-          ]
-        }
-      }
-    },
-    {
-      "name": "15 POST Produto de teste",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "http://localhost:8080/produtos",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "produtos"
-          ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"nome\": \"Baozi de Teste\",\n  \"preco\": 1.0,\n  \"estoque\": true\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        }
-      }
-    },
-    {
-      "name": "16 DELETE Produto",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/produtos/2",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "produtos",
             "2"
           ]
         }

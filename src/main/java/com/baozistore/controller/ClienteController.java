@@ -21,7 +21,10 @@ public class ClienteController {
 
     // POST /clientes : criar
     @PostMapping
-    public ResponseEntity<Cliente> criar(@RequestBody Cliente cliente) {
+    public ResponseEntity<?> criar(@RequestBody Cliente cliente) {
+        if (cliente.getNome() == null || cliente.getNome().isBlank() || cliente.getClienteDesde() == null) {
+            return ResponseEntity.badRequest().body("Informe nome e clienteDesde (AAAA-MM-DD)");
+        }
         cliente.setId(null);
         return ResponseEntity.status(HttpStatus.CREATED).body(repository.save(cliente));
     }

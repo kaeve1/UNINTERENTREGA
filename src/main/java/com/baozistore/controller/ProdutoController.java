@@ -21,7 +21,11 @@ public class ProdutoController {
 
     // POST /produtos : criar
     @PostMapping
-    public ResponseEntity<Produto> criar(@RequestBody Produto produto) {
+    public ResponseEntity<?> criar(@RequestBody Produto produto) {
+        if (produto.getNome() == null || produto.getNome().isBlank() || produto.getEstoque() == null
+                || produto.getPreco() == null || produto.getPreco().signum() < 0) {
+            return ResponseEntity.badRequest().body("Informe nome, preco (maior ou igual a zero) e estoque");
+        }
         produto.setId(null);
         return ResponseEntity.status(HttpStatus.CREATED).body(repository.save(produto));
     }
